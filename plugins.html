@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>插件开发 · Mofumofu Launcher</title>
+  <meta name="description" content="Mofumofu 插件开发指南：实现 IMofuPlugin、声明权限分区、打包 .nekoex，通过 GitHub / Gitee / GitCode 仓库发布。">
+  <meta name="theme-color" content="#FBF7F1">
+  <link rel="icon" type="image/png" href="assets/img/favicon-64.png">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+
+  <header class="nav">
+    <div class="container nav__inner">
+      <a class="brand" href="index.html">
+        <img src="assets/img/logo-192.png" alt="Mofumofu 图标" width="36" height="36">
+        <span>Mofumofu<small>Launcher</small></span>
+      </a>
+      <nav class="nav__links" aria-label="主导航">
+        <a href="index.html#features">功能</a>
+        <a href="index.html#showcase">界面</a>
+        <a href="index.html#server">开服</a>
+        <a href="plugins.html" aria-current="page">插件</a>
+        <a href="changelog.html">更新日志</a>
+      </nav>
+      <div class="nav__cta">
+        <a class="btn btn--ghost btn--sm" href="https://github.com/redstore-noob/Mofumofu" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn--primary btn--sm" href="download.html">下载</a>
+      </div>
+      <button class="nav__toggle" type="button" aria-label="打开菜单" aria-expanded="false">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+      </button>
+    </div>
+    <div class="nav__drawer">
+      <a href="index.html#features">功能</a>
+      <a href="index.html#showcase">界面</a>
+      <a href="index.html#server">开服</a>
+      <a href="plugins.html">插件</a>
+      <a href="changelog.html">更新日志</a>
+      <a href="https://github.com/redstore-noob/Mofumofu" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn--primary" href="download.html">下载启动器</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="pagehead">
+      <div class="hero__bg" aria-hidden="true">
+        <span class="blob blob--blue"></span>
+        <span class="blob blob--apricot"></span>
+        <span class="grid"></span>
+      </div>
+      <div class="container" style="position: relative;">
+        <p class="eyebrow">插件</p>
+        <h1>给启动器加你想要的功能</h1>
+        <p class="lead">插件是普通的 .NET 类库：实现 <code>IMofuPlugin</code>，写一个 <code>Init</code>，打包成 <code>.nekoex</code> 就能装进启动器。界面就是 Avalonia 控件，能力由宿主按权限分区提供。</p>
+        <div class="pagehead__meta">
+          <span class="chip chip--blue">.NET 10 SDK</span>
+          <span class="chip">只引用 Mofumofu.ExtensionAPI</span>
+          <span class="chip chip--apricot">插件体积几十 KB</span>
+          <span class="chip chip--mint">热装卸</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 24px;">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">三步</p>
+          <h2>从空项目到能装的插件</h2>
+        </div>
+
+        <div class="arch">
+          <div class="arch__node reveal">
+            <span class="arch__step">01 · 写入口</span>
+            <h3>实现 IMofuPlugin</h3>
+            <p>五个成员都要实现：名字、版本、类型、描述，以及 <code>Init(IPluginContext context)</code>。<code>context</code> 是你使用宿主能力的唯一通道。</p>
+          </div>
+          <div class="arch__node reveal" data-delay="1">
+            <span class="arch__step">02 · 写清单</span>
+            <h3>plugin.yaml</h3>
+            <p>声明 id、版本、<code>apiVersion</code> 和用到的权限区。开发时把它和 DLL 放在同一个目录，启动器里点重载就能看效果。</p>
+          </div>
+          <div class="arch__node reveal" data-delay="2">
+            <span class="arch__step">03 · 打包发布</span>
+            <h3>压成 .nekoex</h3>
+            <p><code>.nekoex</code> 本质是 zip，里面放清单、描述、编译产物和图标。发到 GitHub Release，玩家添加仓库地址就能在线安装和更新。</p>
+          </div>
+        </div>
+
+        <div class="grid-2 mt-40">
+          <div class="code reveal">
+            <div class="code__bar">
+              <span class="code__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="code__name">MyClock.csproj</span>
+              <button class="copy" type="button" data-copy>复制</button>
+            </div>
+            <pre><code><span class="k">&lt;Project</span> Sdk=<span class="s">"Microsoft.NET.Sdk"</span><span class="k">&gt;</span>
+  <span class="k">&lt;PropertyGroup&gt;</span>
+    <span class="k">&lt;TargetFramework&gt;</span>net10.0<span class="k">&lt;/TargetFramework&gt;</span>
+    <span class="k">&lt;ImplicitUsings&gt;</span>enable<span class="k">&lt;/ImplicitUsings&gt;</span>
+    <span class="k">&lt;Nullable&gt;</span>enable<span class="k">&lt;/Nullable&gt;</span>
+  <span class="k">&lt;/PropertyGroup&gt;</span>
+  <span class="k">&lt;ItemGroup&gt;</span>
+    <span class="c">&lt;!-- 编译期引用，运行时由宿主提供 --&gt;</span>
+    <span class="k">&lt;PackageReference</span> Include=<span class="s">"Avalonia"</span> Version=<span class="s">"12.1.4"</span>
+                      ExcludeAssets=<span class="s">"runtime"</span> <span class="k">/&gt;</span>
+  <span class="k">&lt;/ItemGroup&gt;</span>
+  <span class="k">&lt;ItemGroup&gt;</span>
+    <span class="k">&lt;ProjectReference</span> Include=<span class="s">"..\Mofumofu.ExtensionAPI\Mofumofu.ExtensionAPI.csproj"</span> <span class="k">/&gt;</span>
+  <span class="k">&lt;/ItemGroup&gt;</span>
+<span class="k">&lt;/Project&gt;</span></code></pre>
+          </div>
+
+          <div class="code reveal" data-delay="1">
+            <div class="code__bar">
+              <span class="code__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="code__name">plugin.yaml</span>
+              <button class="copy" type="button" data-copy>复制</button>
+            </div>
+            <pre><code><span class="c"># 插件唯一 id；发布到商店时约定 = 仓库名</span>
+id: MyClock
+name: 圆形时钟
+version: 1.0.0
+author: 你的名字
+description: 往组件盒里加一个圆形时钟
+
+<span class="c"># 高于宿主支持的版本会被判"不兼容"</span>
+apiVersion: 1.0.0
+
+<span class="c"># 用到的权限区，逗号分隔</span>
+permissions: notify, widget</code></pre>
+          </div>
+        </div>
+
+        <div class="code mt-24 reveal">
+          <div class="code__bar">
+            <span class="code__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="code__name">开发循环</span>
+            <button class="copy" type="button" data-copy>复制</button>
+          </div>
+          <pre><code><span class="c"># 编译</span>
+dotnet build -c Debug
+
+<span class="c"># 把 MyClock.dll 和 plugin.yaml 一起放到</span>
+<span class="c"># （启动器目录）/Mofumofu/plugins/myclock/</span>
+<span class="c"># 然后在启动器 → 插件页点右上角的重载按钮</span></code></pre>
+        </div>
+
+        <div class="note mt-24 reveal">
+          <span>
+            <b>热装卸是真的：</b>停用插件，它注册的小组件会从组件盒里消失（宿主自动撤销注册）；再启用又回来。卸载会连 <code>plugins/myclock/</code> 目录一起删掉，测试前记得备份。
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">权限</p>
+          <h2>八个权限分区，没声明就是不能用</h2>
+          <p class="section__lead">插件和启动器同进程运行，所以能力必须显式声明。清单里没写的权限区，调用时会抛 <code>PluginPermissionException</code>；玩家还可以在插件页逐项开关。</p>
+        </div>
+
+        <div class="table-wrap reveal">
+          <table>
+            <thead>
+              <tr><th>权限区</th><th>覆盖的能力</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>notify</code></td><td>Toast 与弹窗、托盘气泡通知</td></tr>
+              <tr><td><code>widget</code></td><td>小组件的全部方法、任务栏图标、托盘菜单项</td></tr>
+              <tr><td><code>network</code></td><td>下载实例与资源、安装 Java、取消或暂停下载任务、商店安装</td></tr>
+              <tr><td><code>networkReadonly</code></td><td>查版本清单、搜索资源、列出可用 Java、查询下载任务与完成/失败通知</td></tr>
+              <tr><td><code>storage</code></td><td>读写插件自己的配置文件</td></tr>
+              <tr><td><code>readonly</code></td><td>查询实例与游戏事件、已安装 Java、实例 mods 列表</td></tr>
+              <tr><td><code>instanceWrite</code></td><td>启停 mods、删除 mod（删除不可恢复）</td></tr>
+              <tr><td><code>serverStatus</code></td><td>预留，宿主尚未开放</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">能力域</p>
+          <h2>context 上挂着的能力</h2>
+          <p class="section__lead">想用什么，顺着属性摸下去就行。完整签名与宿主行为见仓库里的 API 对照表。</p>
+        </div>
+
+        <div class="table-wrap reveal">
+          <table>
+            <thead>
+              <tr><th>能力域</th><th>接口</th><th>能做什么</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>Popup</code></td><td><code>IPopup</code></td><td>Toast 与弹窗</td></tr>
+              <tr><td><code>Pages</code></td><td><code>IPageContentHost</code></td><td>往已有页面注入横幅、页脚、悬浮层</td></tr>
+              <tr><td><code>PageRegister</code></td><td><code>IPageRegister</code></td><td>注册新的导航页</td></tr>
+              <tr><td><code>Widget</code></td><td><code>IWidgetAdd</code></td><td>桌面小组件：新增、改标题、替换内容</td></tr>
+              <tr><td><code>Taskbar</code></td><td><code>ITaskbarTray</code></td><td>启动器任务栏右侧图标</td></tr>
+              <tr><td><code>SystemTray</code></td><td><code>ISystemTray</code></td><td>系统托盘菜单项与气泡通知</td></tr>
+              <tr><td><code>Wallpaper</code></td><td><code>IWallpaperEdit</code></td><td>接管壁纸</td></tr>
+              <tr><td><code>Style</code></td><td><code>IStyleLoad</code></td><td>把 axaml 样式或主题库合入全局</td></tr>
+              <tr><td><code>Theme</code></td><td><code>ITheme</code></td><td>读取主题色与明暗模式，并订阅变化</td></tr>
+              <tr><td><code>Game</code></td><td><code>IGameLaunch</code></td><td>实例查询、启动、游戏事件</td></tr>
+              <tr><td><code>InstanceAction</code></td><td><code>IInstanceAction</code></td><td>启停或删除实例里的 mods</td></tr>
+              <tr><td><code>Downloads</code></td><td><code>IInstanceDownload</code></td><td>版本清单、安装原版与带加载器的实例</td></tr>
+              <tr><td><code>ResourceDownload</code></td><td><code>IResourceDownload</code></td><td>搜索并安装 Modrinth 的模组、光影、资源包</td></tr>
+              <tr><td><code>Java</code></td><td><code>IJavaDownload</code></td><td>Java 运行时清单、安装、本机检测</td></tr>
+              <tr><td><code>DownloadAction</code></td><td><code>IDownloadAction</code></td><td>按编号操作下载任务，订阅完成与失败</td></tr>
+              <tr><td><code>Config</code></td><td><code>IConfig</code></td><td>插件自己的配置文件</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="note mt-24 reveal">
+          <span>
+            <b>图标不用自己画：</b><code>context.CreateIcon(kind, size)</code> 返回宿主图标，图标颜色会自动跟随主题；<code>context.IconKinds</code> 可以列出所有可用图标。
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">类型</p>
+          <h2>六种插件类型</h2>
+          <p class="section__lead">清单里的 <code>ExtensionType</code> 决定插件在启动器里亮什么标签，也决定了它适合用哪些能力。</p>
+        </div>
+
+        <div class="types">
+          <article class="type reveal">
+            <span class="type__tag">Tool</span>
+            <h3>工具</h3>
+            <p>圆形时钟、下载管理器这类小工具。核心是小组件、任务栏和托盘。</p>
+            <p class="type__route">widget · taskbar · systemTray</p>
+          </article>
+          <article class="type reveal" data-delay="1">
+            <span class="type__tag">Theme</span>
+            <h3>主题美化</h3>
+            <p>换肤、暗色增强、全局样式。核心是样式、主题与壁纸。</p>
+            <p class="type__route">style · theme · wallpaper</p>
+          </article>
+          <article class="type reveal" data-delay="2">
+            <span class="type__tag">General</span>
+            <h3>通用扩展</h3>
+            <p>模组市场、实例管理器。核心是资源下载与实例操作。</p>
+            <p class="type__route">resourceDownload · instanceAction</p>
+          </article>
+          <article class="type reveal">
+            <span class="type__tag">Optimize</span>
+            <h3>优化</h3>
+            <p>JVM 参数调优、启动加速。在启动前注入参数。</p>
+            <p class="type__route">ILaunchAction.LaunchingAsync</p>
+          </article>
+          <article class="type reveal" data-delay="1">
+            <span class="type__tag">Patch</span>
+            <h3>补丁</h3>
+            <p>前置模组检查、启动拦截。检查不通过就取消启动。</p>
+            <p class="type__route">ILaunchAction.Cancel</p>
+          </article>
+          <article class="type reveal" data-delay="2">
+            <span class="type__tag">Function</span>
+            <h3>功能扩展</h3>
+            <p>游戏时长统计、服务器监控。核心是游戏事件与下载钩子。</p>
+            <p class="type__route">Game 事件 · DownloadAction</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">发布</p>
+          <h2>打包，然后发到一个仓库</h2>
+          <p class="section__lead">发布约定很朴素：仓库名等于清单里的 id，Release 里带上 <code>.nekoex</code> 资产，tag 写版本号。玩家在「下载 → 插件」里粘贴仓库地址就能装。</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="code reveal">
+            <div class="code__bar">
+              <span class="code__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="code__name">Example.nekoex</span>
+            </div>
+            <pre><code>Example.nekoex
+├── info.yaml        <span class="c">← 清单，内容和 plugin.yaml 一样</span>
+├── description.md   <span class="c">← 详情页展示的 Markdown 简介</span>
+├── extension.dll    <span class="c">← 编译产物（记得改名）</span>
+└── icon.png         <span class="c">← 插件图标</span></code></pre>
+          </div>
+
+          <div class="stack reveal" data-delay="1">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>托管平台</th><th>仓库地址示例</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>GitHub</td><td><code>https://github.com/owner/repo</code></td></tr>
+                  <tr><td>Gitee</td><td><code>https://gitee.com/owner/repo</code></td></tr>
+                  <tr><td>GitCode</td><td><code>https://gitcode.com/owner/repo</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="note">
+              <span>可以同时添加多个仓库；同一仓库在不同平台各添加一份也没问题，启动器按平台加 owner/repo 去重。下载地址优先取 Release API 返回的直链，缺失时按各平台约定兜底。</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section__head mt-40 reveal">
+          <p class="eyebrow">文档</p>
+          <h2>完整指南在仓库里</h2>
+          <p class="section__lead">这一页是速览，写插件时把下面几章开着当字典。</p>
+        </div>
+
+        <div class="table-wrap reveal">
+          <table>
+            <thead>
+              <tr><th>章节</th><th>内容</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><a href="https://github.com/redstore-noob/Mofumofu/blob/main/docs/Extension_Guide/1.开发环境.md" target="_blank" rel="noopener" style="color: var(--blue);">第一章 开发环境</a></td><td>装 SDK、项目模板、目录结构、热重载循环</td></tr>
+              <tr><td><a href="https://github.com/redstore-noob/Mofumofu/blob/main/docs/Extension_Guide/2.第一个插件.md" target="_blank" rel="noopener" style="color: var(--blue);">第二章 第一个插件</a></td><td>手把手写一个圆形时钟，从入口到打包</td></tr>
+              <tr><td><a href="https://github.com/redstore-noob/Mofumofu/blob/main/docs/Extension_Guide/3.API对照表.md" target="_blank" rel="noopener" style="color: var(--blue);">第三章 API 对照表</a></td><td>全部接口签名、所需权限、宿主行为</td></tr>
+              <tr><td><a href="https://github.com/redstore-noob/Mofumofu/blob/main/docs/Extension_Guide/4.打包.md" target="_blank" rel="noopener" style="color: var(--blue);">第四章 打包</a></td><td><code>.nekoex</code> 包内结构</td></tr>
+              <tr><td><a href="https://github.com/redstore-noob/Mofumofu/blob/main/docs/Extension_Guide/5.基于Github仓库的镜像.md" target="_blank" rel="noopener" style="color: var(--blue);">第五章 仓库镜像</a></td><td>通过 Releases 实现在线安装与更新</td></tr>
+              <tr><td><a href="https://github.com/redstore-noob/Mofumofu/blob/main/docs/Extension_Guide/6.UI扩展.md" target="_blank" rel="noopener" style="color: var(--blue);">第六章 UI 扩展</a></td><td>任务栏、托盘、小组件、页面注入、主题跟随</td></tr>
+              <tr><td><a href="https://github.com/redstore-noob/Mofumofu/blob/main/docs/Extension_Guide/7.下载与实例.md" target="_blank" rel="noopener" style="color: var(--blue);">第七章 下载与实例</a></td><td>资源搜索安装、带加载器装实例、Java、mods 管理</td></tr>
+              <tr><td><a href="https://github.com/redstore-noob/Mofumofu/blob/main/docs/Extension_Guide/8.钩子.md" target="_blank" rel="noopener" style="color: var(--blue);">第八章 钩子</a></td><td>启动钩子与下载任务钩子的写法</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <div class="cta__box reveal">
+          <img class="cta__mascot" src="assets/img/mascot.webp" alt="" width="96" height="96" loading="lazy">
+          <h2>先装个启动器试试</h2>
+          <p>插件要在宿主里跑。装好启动器，把 DLL 和清单丢进 plugins 目录，点一下重载就能看到自己的东西出现在桌面上。</p>
+          <div class="cta__actions">
+            <a class="btn btn--ink" href="download.html">下载启动器</a>
+            <a class="btn btn--ghost" href="https://github.com/redstore-noob/Mofumofu/tree/main/docs/Extension_Guide" target="_blank" rel="noopener">看完整指南</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="brand" href="index.html">
+            <img src="assets/img/logo-192.png" alt="" width="36" height="36">
+            <span>Mofumofu<small>Launcher</small></span>
+          </a>
+          <p>一只毛茸茸的 Minecraft 启动器。个人开发、免费提供、Apache-2.0 授权。</p>
+        </div>
+        <div>
+          <h4>产品</h4>
+          <ul>
+            <li><a href="index.html#features">功能</a></li>
+            <li><a href="download.html">下载</a></li>
+            <li><a href="changelog.html">更新日志</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>开发者</h4>
+          <ul>
+            <li><a href="plugins.html">插件开发指南</a></li>
+            <li><a href="https://github.com/redstore-noob/Mofumofu/blob/main/docs/Extension_Guide/3.API对照表.md" target="_blank" rel="noopener">API 对照表</a></li>
+            <li><a href="https://github.com/redstore-noob/Mofumofu/tree/main/docs/agent-go" target="_blank" rel="noopener">服务端 Agent 文档</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>社区</h4>
+          <ul>
+            <li><a href="https://github.com/redstore-noob/Mofumofu" target="_blank" rel="noopener">GitHub 仓库</a></li>
+            <li><a href="https://github.com/redstore-noob/Mofumofu/releases" target="_blank" rel="noopener">Releases</a></li>
+            <li><a href="https://github.com/redstore-noob/Mofumofu/issues" target="_blank" rel="noopener">反馈问题</a></li>
+            <li><a href="https://github.com/redstore-noob/Mofumofu/blob/main/docs/免责声明.md" target="_blank" rel="noopener">免责声明</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© <span data-year>2026</span> Mofumofu · Apache-2.0</span>
+        <span>Mofumofu 是第三方辅助启动工具，与 Mojang Studios、Microsoft 无隶属或授权关系；Minecraft 相关权利归其权利人所有。</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

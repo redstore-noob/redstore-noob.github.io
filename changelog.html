@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>更新日志 · Mofumofu Launcher</title>
+  <meta name="description" content="Mofumofu Launcher 更新日志：0.3.1 与 0.3.0 的界面、体验、后端与新功能变化。">
+  <meta name="theme-color" content="#FBF7F1">
+  <link rel="icon" type="image/png" href="assets/img/favicon-64.png">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+
+  <header class="nav">
+    <div class="container nav__inner">
+      <a class="brand" href="index.html">
+        <img src="assets/img/logo-192.png" alt="Mofumofu 图标" width="36" height="36">
+        <span>Mofumofu<small>Launcher</small></span>
+      </a>
+      <nav class="nav__links" aria-label="主导航">
+        <a href="index.html#features">功能</a>
+        <a href="index.html#showcase">界面</a>
+        <a href="index.html#server">开服</a>
+        <a href="plugins.html">插件</a>
+        <a href="changelog.html" aria-current="page">更新日志</a>
+      </nav>
+      <div class="nav__cta">
+        <a class="btn btn--ghost btn--sm" href="https://github.com/redstore-noob/Mofumofu" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn--primary btn--sm" href="download.html">下载</a>
+      </div>
+      <button class="nav__toggle" type="button" aria-label="打开菜单" aria-expanded="false">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+      </button>
+    </div>
+    <div class="nav__drawer">
+      <a href="index.html#features">功能</a>
+      <a href="index.html#showcase">界面</a>
+      <a href="index.html#server">开服</a>
+      <a href="plugins.html">插件</a>
+      <a href="changelog.html">更新日志</a>
+      <a href="https://github.com/redstore-noob/Mofumofu" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn--primary" href="download.html">下载启动器</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="pagehead">
+      <div class="hero__bg" aria-hidden="true">
+        <span class="blob blob--blue"></span>
+        <span class="blob blob--apricot"></span>
+        <span class="grid"></span>
+      </div>
+      <div class="container" style="position: relative;">
+        <p class="eyebrow">更新日志</p>
+        <h1>每次发布都写了什么</h1>
+        <p class="lead">更新日志从 0.3.0 开始记。更早的版本没有单独整理，完整发布记录在 GitHub Releases。</p>
+        <div class="pagehead__meta">
+          <span class="chip chip--blue">最新 <b data-version>0.3.1</b></span>
+          <a class="chip" href="https://github.com/redstore-noob/Mofumofu/releases" target="_blank" rel="noopener">GitHub Releases</a>
+          <a class="chip" href="https://github.com/redstore-noob/Mofumofu/blob/main/docs/UPDATE_LOG.md" target="_blank" rel="noopener">仓库里的完整日志</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 24px;">
+      <div class="container">
+        <div class="log">
+          <article class="log__item log__item--latest" data-latest hidden>
+            <div class="log__head">
+              <span class="log__ver" data-latest-tag>最新版本</span>
+              <span class="log__tag">GitHub 最新发布</span>
+              <span class="chip" data-latest-date hidden></span>
+            </div>
+            <p class="muted">这一版还没有手写日志。发布页里有自动生成的提交说明和全部下载文件。</p>
+            <div class="pagehead__meta">
+              <a class="chip chip--blue" data-latest-link href="https://github.com/redstore-noob/Mofumofu/releases/latest" target="_blank" rel="noopener">发布说明与下载</a>
+              <a class="chip" data-latest-compare href="https://github.com/redstore-noob/Mofumofu/releases" target="_blank" rel="noopener" hidden>与上一版的差异</a>
+            </div>
+          </article>
+
+          <article class="log__item reveal">
+            <div class="log__head">
+              <span class="log__ver">0.3.1</span>
+              <span class="log__tag log__tag--old">手写日志最新一条</span>
+              <a class="chip" href="https://github.com/redstore-noob/Mofumofu/releases/latest" target="_blank" rel="noopener">下载这一版</a>
+            </div>
+            <div class="log__groups">
+              <div>
+                <h4>前端界面</h4>
+                <ul>
+                  <li>修复部分界面因控件问题导致高亮色块只显示在文字内一小部分</li>
+                  <li>移除窗口失焦后关闭毛玻璃的功能</li>
+                  <li>开始菜单的文字不再可选中</li>
+                  <li>设置页大改：内存分配、默认 Java、已安装 Java 管理归到游戏设置；语言切换改成轨道地球动画</li>
+                  <li>服务器页改版，新增开服向导：版本与核心选择、配置、安装进度一站式完成</li>
+                  <li>底栏新增实例选择器：搜索、最近使用、全部实例三个分组</li>
+                  <li>登录改为内嵌浏览窗口（WebView2），风格与主窗口统一；其他平台回退系统浏览器</li>
+                  <li>音乐页、下载页样式翻新，磁贴加入淡入过渡</li>
+                </ul>
+              </div>
+              <div>
+                <h4>体验优化</h4>
+                <ul>
+                  <li>修复进入下载页时因列表全部加载完才进入导致的卡顿</li>
+                  <li>修复以管理员身份运行时，拉起的浏览器因继承提权令牌与桌面现有实例冲突</li>
+                  <li>全语言文案与旗帜图标更新，语言包覆盖简中、繁中、英、日、俄、德、世界语</li>
+                </ul>
+              </div>
+              <div>
+                <h4>后端与重构</h4>
+                <ul>
+                  <li>Mofu Agent 会话运行时重构，支持注入任务上下文，并补充回归用例</li>
+                  <li>扩展 API 与日志分享插件小幅精简</li>
+                  <li>全项目移除 XML 文档注释，精简下载、启动、日志等实现</li>
+                </ul>
+              </div>
+              <div>
+                <h4>其他</h4>
+                <ul>
+                  <li>移除"截图画廊"页面——已经有截图小组件，这个页面相对冗余</li>
+                  <li>补充主界面、下载页、关于页的项目展示截图</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="log__item reveal">
+            <div class="log__head">
+              <span class="log__ver">0.3.0</span>
+              <span class="log__tag log__tag--old">首个记录版本</span>
+            </div>
+            <div class="log__groups">
+              <div>
+                <h4>新功能</h4>
+                <ul>
+                  <li>Minecraft 实例版本更新：直接给现有实例换版本</li>
+                  <li>Mofu Agent 上线：一个轻量的小 Agent</li>
+                  <li>游戏本体崩溃后联动 Rewind 自动救砖</li>
+                </ul>
+              </div>
+              <div>
+                <h4>前端</h4>
+                <ul>
+                  <li>新增截图查看小组件</li>
+                  <li>Fluent 完全出局</li>
+                  <li>前端样式翻新</li>
+                </ul>
+              </div>
+              <div>
+                <h4>后端重构</h4>
+                <ul>
+                  <li>内核里几个 mod loader 安装类整合进同一个文件</li>
+                  <li>下载管线重构</li>
+                  <li>插件 API 小幅修改以适应新命名</li>
+                </ul>
+              </div>
+              <div>
+                <h4>安装器</h4>
+                <ul>
+                  <li>修复可能导致不可用的问题</li>
+                  <li>加固 NekoSolo 的安装流程</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <div class="note reveal">
+            <span>更早的版本没有单独写日志。<a href="https://github.com/redstore-noob/Mofumofu/releases" target="_blank" rel="noopener" style="text-decoration: underline;">GitHub Releases</a> 里保留了每一次发布的文件与自动生成的提交说明。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <div class="cta__box reveal">
+          <img class="cta__mascot" src="assets/img/mascot.webp" alt="" width="96" height="96" loading="lazy">
+          <h2>用上最新的一版</h2>
+          <p>下载页的链接始终指向最新发布。便携版也可以让启动器自己更新。</p>
+          <div class="cta__actions">
+            <a class="btn btn--ink" href="download.html">去下载</a>
+            <a class="btn btn--ghost" href="https://github.com/redstore-noob/Mofumofu/issues" target="_blank" rel="noopener">反馈问题</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="brand" href="index.html">
+            <img src="assets/img/logo-192.png" alt="" width="36" height="36">
+            <span>Mofumofu<small>Launcher</small></span>
+          </a>
+          <p>一只毛茸茸的 Minecraft 启动器。个人开发、免费提供、Apache-2.0 授权。</p>
+        </div>
+        <div>
+          <h4>产品</h4>
+          <ul>
+            <li><a href="index.html#features">功能</a></li>
+            <li><a href="download.html">下载</a></li>
+            <li><a href="changelog.html">更新日志</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>开发者</h4>
+          <ul>
+            <li><a href="plugins.html">插件开发指南</a></li>
+            <li><a href="https://github.com/redstore-noob/Mofumofu/blob/main/docs/Extension_Guide/3.API对照表.md" target="_blank" rel="noopener">API 对照表</a></li>
+            <li><a href="https://github.com/redstore-noob/Mofumofu/tree/main/docs/agent-go" target="_blank" rel="noopener">服务端 Agent 文档</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>社区</h4>
+          <ul>
+            <li><a href="https://github.com/redstore-noob/Mofumofu" target="_blank" rel="noopener">GitHub 仓库</a></li>
+            <li><a href="https://github.com/redstore-noob/Mofumofu/releases" target="_blank" rel="noopener">Releases</a></li>
+            <li><a href="https://github.com/redstore-noob/Mofumofu/issues" target="_blank" rel="noopener">反馈问题</a></li>
+            <li><a href="https://github.com/redstore-noob/Mofumofu/blob/main/docs/免责声明.md" target="_blank" rel="noopener">免责声明</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© <span data-year>2026</span> Mofumofu · Apache-2.0</span>
+        <span>Mofumofu 是第三方辅助启动工具，与 Mojang Studios、Microsoft 无隶属或授权关系；Minecraft 相关权利归其权利人所有。</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/site.js"></script>
+</body>
+</html>
