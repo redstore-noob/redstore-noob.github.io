@@ -1,0 +1,6 @@
+.git
+.gitignore
+.wbapp_*
+.tmp_assets.py
+wrangler.jsonc
+.assetsignore
