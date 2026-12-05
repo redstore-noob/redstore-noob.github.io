@@ -1,3 +1,4 @@
 .workbuddy
 .wbapp_*
 .tmp_assets.py
+dist/

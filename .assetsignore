@@ -2,5 +2,8 @@
 .gitignore
 .wbapp_*
 .tmp_assets.py
+.workbuddy
+dist
 wrangler.jsonc
+wrangler.workers.jsonc
 .assetsignore
