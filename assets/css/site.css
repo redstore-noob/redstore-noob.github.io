@@ -1492,3 +1492,174 @@ tbody tr:hover td code { background: var(--blue-soft); color: var(--blue-deep); 
   .card:hover .card__media img { transform: none; }
   .hero__stage .window:hover { transform: none; }
 }
+
+/* ============================================================
+   launchpad · 体素发射台 + 2027 倒计时
+   ============================================================ */
+.launchpad {
+  position: relative;
+  overflow: hidden;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: 92px 0;
+  color: #EEF2FB;
+  background:
+    radial-gradient(900px 520px at 84% 6%, rgba(43, 99, 246, .34), transparent 62%),
+    radial-gradient(700px 460px at 4% 98%, rgba(255, 148, 102, .20), transparent 60%),
+    linear-gradient(180deg, #0A0F1F 0%, #121A31 58%, #1A2442 100%);
+}
+
+.launchpad__sky { position: absolute; inset: 0; pointer-events: none; }
+.launchpad__sky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, .8) 1px, transparent 1.7px),
+    radial-gradient(rgba(187, 210, 255, .6) 1px, transparent 1.7px);
+  background-size: 120px 120px, 190px 190px;
+  background-position: 0 0, 62px 84px;
+  opacity: .5;
+  animation: lp-twinkle 5s ease-in-out infinite alternate;
+}
+.launchpad__sky::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 34%;
+  background: linear-gradient(to top, rgba(255, 148, 102, .16), transparent);
+}
+@keyframes lp-twinkle { from { opacity: .32; } to { opacity: .72; } }
+
+/* 舞台要正好 640px，一格体素在屏幕上才是整 4px：1200px 的容器只给得到 622px */
+.launchpad .container { width: min(100% - 40px, 1288px); }
+
+.launchpad__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  gap: 48px;
+  align-items: center;
+}
+.launchpad .eyebrow { color: var(--apricot); }
+.launchpad h2 { font-size: clamp(28px, 3.6vw, 44px); }
+.launchpad__lead { margin-top: 16px; max-width: 30em; font-size: 17px; color: #B9C3DA; }
+
+/* ---------- 倒计时 ---------- */
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 520px;
+  margin-top: 34px;
+}
+.countdown[hidden] { display: none; }
+.countdown__cell {
+  padding: 18px 8px 14px;
+  text-align: center;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, .06);
+  border: 1.5px solid rgba(255, 255, 255, .14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+.countdown__cell strong {
+  display: block;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(30px, 4.2vw, 46px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.02em;
+  color: #fff;
+}
+.countdown__cell span {
+  display: block;
+  margin-top: 10px;
+  font-size: 13px;
+  letter-spacing: .2em;
+  color: #97A3C2;
+}
+.countdown__cell--s { background: rgba(255, 148, 102, .13); border-color: rgba(255, 148, 102, .55); }
+.countdown__cell--s strong { color: #FFB38F; }
+.countdown__cell.is-tick strong { animation: lp-tick .5s var(--ease-bounce); }
+@keyframes lp-tick {
+  0% { transform: translateY(-18%) scale(1.2); }
+  100% { transform: none; }
+}
+
+.launchpad__note { margin-top: 14px; max-width: 34em; font-size: 13.5px; color: #97A3C2; }
+
+/* ---------- 发射后的提示 ---------- */
+.launchpad__done {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  max-width: 520px;
+  margin-top: 34px;
+  padding: 20px 22px;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 148, 102, .14);
+  border: 1.5px solid rgba(255, 148, 102, .5);
+  animation: lp-pop .6s var(--ease-bounce) both;
+}
+.launchpad__done[hidden] { display: none; }
+.launchpad__done img { width: 64px; height: 64px; flex: none; animation: lp-hop 2.4s var(--ease) infinite; }
+.launchpad__done strong { display: block; font-size: clamp(24px, 3vw, 34px); line-height: 1.15; color: #fff; }
+.launchpad__done span { display: block; margin-top: 6px; font-size: 14.5px; color: #D5DCEA; }
+.launchpad__done.is-pop { animation: lp-pop .5s var(--ease-bounce); }
+@keyframes lp-pop {
+  0% { transform: scale(.86); opacity: 0; }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes lp-hop {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+/* ---------- 舞台 ---------- */
+.launchpad__stage {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  aspect-ratio: 1 / 1;
+  margin-inline: auto;
+}
+.launchpad__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.launchpad__canvas:active { cursor: grabbing; }
+.launchpad__stage.is-fallback::after {
+  content: "当前浏览器不支持 WebGL，无法渲染体素发射台";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  text-align: center;
+  font-size: 14px;
+  color: #97A3C2;
+}
+
+@media (max-width: 1080px) {
+  .launchpad__inner { grid-template-columns: 1fr; gap: 36px; }
+  .launchpad__stage { max-width: 560px; }
+  .countdown, .launchpad__done { max-width: none; }
+}
+
+@media (max-width: 760px) {
+  .launchpad { padding: 64px 0; }
+  .countdown { gap: 8px; margin-top: 26px; }
+  .countdown__cell { padding: 14px 4px 12px; }
+  .launchpad__done { margin-top: 26px; padding: 16px 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .launchpad__sky::before,
+  .launchpad__done img { animation: none; }
+}

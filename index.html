@@ -11,7 +11,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Mofumofu Launcher — 一个窗口，装下整个方块世界">
   <meta property="og:description" content="跨平台 Minecraft 启动器：5 种加载器、插件系统、桌面小组件、远程开服。">
-  <meta property="og:image" content="assets/img/ui-home.webp">
+  <meta property="og:image" content="assets/img/ui-about.webp">
   <link rel="stylesheet" href="assets/css/site.css">
   <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -62,7 +62,7 @@
         <div class="hero__copy">
           <a class="pill" href="changelog.html">
             <span class="pill__dot" aria-hidden="true"></span>
-            <span><b data-version>0.3.1</b> 已发布 · 看看更新了什么</span>
+            <span><b data-version>0.5.1</b> 已发布 · 看看更新了什么</span>
           </a>
           <h1>一个窗口，<br>装下整个<span class="mark">方块世界</span></h1>
           <p class="lead">Mofumofu 是用 .NET 10 和 Avalonia 写的跨平台 Minecraft 启动器。下载、实例、账户、插件、桌面小组件、远程开服，都收在同一个界面里——不用再装五个软件。</p>
@@ -82,7 +82,7 @@
 
         <div class="hero__stage">
           <figure class="window">
-            <img src="assets/img/ui-home.webp" alt="Mofumofu 启动器主界面：桌面上摆着截图、音乐、时钟、倒计时、快照与性能小组件，底栏是实例选择器与启动按钮" width="1600" height="1018">
+            <img src="assets/img/ui-home.webp" alt="Mofumofu 启动器桌面：节日倒计时、日历、时钟与黄历面板排在窗口上，底栏是实例选择器、账号和启动游戏" width="1600" height="1071">
           </figure>
           <div class="sticker sticker--chip">
             <span class="sticker__icon" aria-hidden="true">
@@ -124,9 +124,42 @@
           <li><strong>5</strong><span>种模组加载器</span></li>
           <li><strong>4</strong><span>种服务端核心</span></li>
           <li><strong>7</strong><span>种界面语言</span></li>
-          <li><strong>8</strong><span>个插件权限分区</span></li>
+          <li><strong>9</strong><span>个插件权限分区</span></li>
           <li><strong>6</strong><span>类插件形态</span></li>
         </ul>
+      </div>
+    </section>
+
+    <!-- ================= launchpad ================= -->
+    <section class="launchpad" id="launchpad" data-launchpad aria-labelledby="launchpad-title">
+      <div class="launchpad__sky" aria-hidden="true"></div>
+      <div class="container launchpad__inner">
+        <div class="launchpad__copy">
+          <p class="eyebrow">发射台</p>
+          <h2 id="launchpad-title">倒数归零，火箭发射喵</h2>
+          <p class="launchpad__lead">火箭加满燃料停在发射台上。等到 2027 年的第一秒，它会点火升空。</p>
+
+          <div class="countdown" data-countdown role="timer" aria-live="off" aria-label="距离 2027 年 1 月 1 日 0 点的倒计时">
+            <div class="countdown__cell"><strong data-cd="d">--</strong><span>天</span></div>
+            <div class="countdown__cell"><strong data-cd="h">--</strong><span>时</span></div>
+            <div class="countdown__cell"><strong data-cd="m">--</strong><span>分</span></div>
+            <div class="countdown__cell countdown__cell--s"><strong data-cd="s">--</strong><span>秒</span></div>
+          </div>
+
+          <div class="launchpad__done" data-lp-done hidden>
+            <img src="assets/img/mascot.webp" alt="" width="64" height="64" loading="lazy">
+            <div>
+              <strong>发射喵 🚀</strong>
+              <span>2027 新年快乐！</span>
+            </div>
+          </div>
+
+          <p class="launchpad__note" data-lp-note>目标时刻：2027 年 1 月 1 日 00:00:00（以你所在时区为准），最小单位 1 秒。</p>
+        </div>
+
+        <div class="launchpad__stage" data-lp-stage>
+          <canvas class="launchpad__canvas" data-lp-canvas role="img" aria-label="体素发射台：一枚准备发射的火箭停在混凝土平台上"></canvas>
+        </div>
       </div>
     </section>
 
@@ -153,7 +186,7 @@
               <li>导入导出整合包</li>
             </ul>
             <div class="card__media">
-              <img src="assets/img/ui-instances.webp" alt="实例详情页：内存分配、Java 运行时、上次游玩时间，以及更新、重命名、复制、导出整合包等操作" loading="lazy" width="1600" height="1018">
+              <img src="assets/img/ui-instances.webp" alt="实例管理页：左侧是实例列表，右侧是当前实例的存档数量、上次游玩与游玩时间，以及概览、启动设置、Java 设置、内容、游戏设置等分栏" loading="lazy" width="1600" height="1071">
             </div>
           </article>
 
@@ -169,7 +202,7 @@
               <li>插件可扩展</li>
             </ul>
             <div class="card__media card__media--crop">
-              <img src="assets/img/ui-home.webp" alt="桌面上摆放的截图、音乐、时钟、倒计时与性能小组件" loading="lazy" width="1600" height="1018">
+              <img src="assets/img/ui-home.webp" alt="桌面上的日历小组件，右侧还有时钟与每日宜忌" loading="lazy" width="1600" height="1071">
             </div>
           </article>
 
@@ -215,10 +248,10 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3h4v3a2 2 0 1 0 0 4v3h-4v-3a2 2 0 1 1 0-4V3z"/><path d="M10 13H7a2 2 0 1 0 0 4h3v4h4v-4h3a2 2 0 1 0 0-4h-3"/></svg>
             </span>
             <h3>插件系统</h3>
-            <p>插件就是一个 .NET 类库，实现 <code>IMofuPlugin</code>，打包成 <code>.nekoex</code> 就能装。小组件、页面、任务栏、托盘、主题、壁纸、下载、启动钩子都能接；能力按 8 个权限分区校验，没声明的调用会直接被拒。</p>
+            <p>插件就是一个 .NET 类库，实现 <code>IMofuPlugin</code>，打包成 <code>.nekoex</code> 就能装。API 1.0 把契约收拢到单一命名空间 <code>Mofumofu.ExtensionAPI</code>，界面用声明式 <code>UiNode</code> 描述；插件跑在独立工作进程与沙箱里，能力按 9 个权限分区校验，没声明的调用会直接被拒。</p>
             <ul class="card__list">
-              <li>热装卸</li>
-              <li>8 个权限分区</li>
+              <li>独立进程 + 沙箱</li>
+              <li>9 个权限分区</li>
               <li>6 种插件类型</li>
               <li>GitHub / Gitee / GitCode 仓库</li>
             </ul>
@@ -253,7 +286,7 @@
         <div class="section__head reveal">
           <p class="eyebrow">界面</p>
           <h2>长这样，而且不是概念图</h2>
-          <p class="section__lead">下面是启动器里的真实界面。可以切着看：桌面、实例、智能体、版本更新。</p>
+          <p class="section__lead">下面是启动器里的真实界面。可以切着看：桌面、实例、智能体、音乐、外观、资源包。</p>
         </div>
 
         <div data-tabs>
@@ -261,65 +294,97 @@
             <button class="tab is-active" type="button" role="tab" aria-selected="true" data-tab="home">桌面</button>
             <button class="tab" type="button" role="tab" aria-selected="false" data-tab="instances">实例</button>
             <button class="tab" type="button" role="tab" aria-selected="false" data-tab="agent">智能体</button>
-            <button class="tab" type="button" role="tab" aria-selected="false" data-tab="update">版本更新</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-tab="music">音乐</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-tab="skin">外观</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-tab="resourcepack">资源包</button>
           </div>
 
           <div class="panel is-active" data-panel="home" role="tabpanel">
             <div class="panel__media">
-              <video src="assets/video/home.mp4" poster="assets/img/ui-home.webp" autoplay muted loop playsinline preload="metadata" width="1280" height="814"></video>
+              <img src="assets/img/ui-home-light.webp" alt="启动器桌面：节日倒计时、日历、时钟与黄历面板，底栏是实例选择器、账号和启动游戏" width="1600" height="1071">
             </div>
             <div class="panel__text">
               <h3>打开就是你的桌面</h3>
-              <p>启动器主页不是一张死板的首页，而是一块可以自己摆的桌面。截图、音乐、时钟、倒计时、快照、性能都在上面，底栏是实例选择器和启动按钮。</p>
+              <p>启动器主页不是一张死板的首页，而是一块可以自己摆的桌面。节日倒计时、日历、时钟、黄历都摆在上面，底栏是实例选择器、账号和启动游戏。</p>
               <ul class="ticks">
-                <li>小组件接真实数据：最近存档、服务器在线人数、下载进度</li>
-                <li>底栏实例选择器：搜索、最近使用、全部实例</li>
-                <li>页面可以翻页，摆放位置自己定</li>
+                <li>面板接真实数据：当前时间、日历、节日倒计时与每日宜忌</li>
+                <li>底栏一键切换：实例选择器、账号、启动游戏</li>
+                <li>深色浅色两套主题，桌面可滚动，面板自己排</li>
               </ul>
             </div>
           </div>
 
           <div class="panel" data-panel="instances" role="tabpanel">
             <div class="panel__media">
-              <video src="assets/video/instances-clean.mp4" poster="assets/img/ui-instances.webp" muted loop playsinline preload="none" width="1280" height="814"></video>
+              <img src="assets/img/ui-instances.webp" alt="实例管理页：左侧实例列表，右侧是当前实例的存档数量、上次游玩与游玩时间，以及启动设置里的内存分配" loading="lazy" width="1600" height="1071">
             </div>
             <div class="panel__text">
               <h3>每个实例都有自己的设置</h3>
-              <p>内存分配、Java 运行时、模组、内容、游戏设置分开管理。危险操作单独放一块，并且写清楚不可撤销。</p>
+              <p>左侧是全部实例，右侧是当前实例：存档数量、上次游玩、游玩时间。内存分配、Java 运行时、模组、内容、游戏设置分开管理。</p>
               <ul class="ticks">
-                <li>导入其他启动器的实例、重新扫描、打开游戏目录</li>
-                <li>更新 Minecraft、重命名、复制、导出为整合包</li>
-                <li>删除实例等操作明确标注风险</li>
+                <li>重新扫描、打开游戏目录、导入其他启动器的实例</li>
+                <li>内存自动估算，手动模式保留你设定的数值</li>
+                <li>危险操作单独放一块，并且写清楚不可撤销</li>
               </ul>
             </div>
           </div>
 
           <div class="panel" data-panel="agent" role="tabpanel">
             <div class="panel__media">
-              <video src="assets/video/agent.mp4" poster="assets/img/ui-agent.webp" muted loop playsinline preload="none" width="1280" height="814"></video>
+              <img src="assets/img/ui-agent.webp" alt="MofuAgent 智能体页面：左侧会话列表，中间是思考过程与工具调用记录，上方可切换模型" loading="lazy" width="1600" height="1071">
             </div>
             <div class="panel__text">
               <h3>让 MofuAgent 替你动手</h3>
               <p>它读得到实例状态，也能真的操作启动器：打开某个页面、列出模组、看实例列表。上下文占用、工具调用记录都摆在明面上。</p>
               <ul class="ticks">
-                <li>工具调用前征求同意，写入操作可直接拒绝</li>
-                <li>可以关掉"允许操作启动器"，只聊天不碰任何功能</li>
-                <li>上下文接近上限时自动压缩</li>
+                <li>会话随时切换，模型和采样参数随手换</li>
+                <li>思考过程与工具调用记录都在明面上</li>
+                <li>Normal 模式与每次询问，按需要收紧权限</li>
               </ul>
             </div>
           </div>
 
-          <div class="panel" data-panel="update" role="tabpanel">
+          <div class="panel" data-panel="music" role="tabpanel">
             <div class="panel__media">
-              <video src="assets/video/update-clean.mp4" poster="assets/img/ui-update.webp" muted loop playsinline preload="none" width="1280" height="814"></video>
+              <img src="assets/img/ui-music.webp" alt="音乐页：曲库、我喜欢、漫游与歌单，中间是播放器，右侧是正在播放与播放列表" loading="lazy" width="1600" height="1071">
             </div>
             <div class="panel__text">
-              <h3>换版本不用重装</h3>
-              <p>实例可以直接更新 Minecraft 版本：按时间轴挑版本，过滤正式版、快照和远古版本，再选对应的加载器版本。</p>
+              <h3>顺手的音乐页</h3>
+              <p>启动器自带一个音乐页：搜本地歌曲、收藏喜欢的、照着歌单听。正在播放和播放列表分栏摆着，高解析开关就在播放器上。</p>
               <ul class="ticks">
-                <li>版本时间轴 + 正式版 / 快照 / 远古筛选</li>
-                <li>同时选择加载器版本</li>
-                <li>支持"备份并更新"，更新前先留一份</li>
+                <li>搜索本地歌曲，按文件名排序</li>
+                <li>曲库、我喜欢、漫游、歌单分开管理</li>
+                <li>正在播放与播放列表并排，切换不打断</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="panel" data-panel="skin" role="tabpanel">
+            <div class="panel__media">
+              <img src="assets/img/ui-skin.webp" alt="玩家外观页：中间是角色模型，右侧是披风、皮肤模型与动作设置" loading="lazy" width="1600" height="1071">
+            </div>
+            <div class="panel__text">
+              <h3>给角色换一身</h3>
+              <p>玩家外观页直接改披风、皮肤模型和动作，本地皮肤与皮肤库都能用，还能上传自己的皮肤。</p>
+              <ul class="ticks">
+                <li>披风、皮肤模型、动作都能单独换</li>
+                <li>本地皮肤与皮肤库随时切换</li>
+                <li>刷新、编辑、上传都摆在一块</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="panel" data-panel="resourcepack" role="tabpanel">
+            <div class="panel__media">
+              <img src="assets/img/ui-resourcepack.webp" alt="资源包编辑器：左侧是功能列表，右侧是资源包名称、描述、贴图分辨率与对应游戏版本" loading="lazy" width="1600" height="1071">
+            </div>
+            <div class="panel__text">
+              <h3>模组资源包自己改</h3>
+              <p>资源包编辑器直接管理贴图与 pack.mcmeta：新建或编辑资源包，填好包名、描述和贴图分辨率，对应的游戏版本一起选。</p>
+              <ul class="ticks">
+                <li>资源包名称、描述、贴图分辨率、对应游戏版本</li>
+                <li>目录结构一键生成示例文件</li>
+                <li>旁边还有命令生成器、模组版本修改与整合包导出</li>
               </ul>
             </div>
           </div>
@@ -399,10 +464,10 @@ sudo ./install.sh --show-pair --instance survival</code></pre>
         <div class="reveal">
           <p class="eyebrow">插件</p>
           <h2 style="font-size: clamp(28px, 3.4vw, 42px);">启动器能长出什么，由你决定</h2>
-          <p class="section__lead">插件是普通的 .NET 类库，和启动器同进程运行。写起来就是一个接口加一个 <code>Init</code>，剩下的全是 Avalonia 控件和你熟悉的 C#。</p>
+          <p class="section__lead">插件是普通的 .NET 类库，跑在独立的工作进程与沙箱里。API 1.0 只需要引用契约库，写起来就是一个接口加一个 <code>Init</code>，界面用声明式 <code>UiNode</code> 节点树描述，剩下的都是你熟悉的 C#。</p>
           <ul class="teaser__list">
-            <li><span><b>桌面小组件</b>：往组件盒里加自己的控件，返回的句柄可以随时撤销。</span></li>
-            <li><span><b>页面与导航</b>：注册新页面，或者往已有页面注入横幅、页脚、悬浮层。</span></li>
+            <li><span><b>桌面小组件</b>：往组件盒里加自己的面板，支持响应式断点，返回的句柄可以随时撤销。</span></li>
+            <li><span><b>页面与导航</b>：注册新页面或创作中心工具，也可以往已有页面注入横幅、页脚、悬浮层。</span></li>
             <li><span><b>任务栏与托盘</b>：常驻图标、菜单项、气泡通知。</span></li>
             <li><span><b>主题与壁纸</b>：读取主题色与明暗模式，接管壁纸，合并全局样式。</span></li>
             <li><span><b>下载与实例</b>：搜索安装模组、装带加载器的实例、管 Java 运行时、启停 mods。</span></li>
@@ -421,22 +486,24 @@ sudo ./install.sh --show-pair --instance survival</code></pre>
             <button class="copy" type="button" data-copy>复制</button>
           </div>
           <pre><code><span class="k">using</span> Mofumofu.ExtensionAPI;
-<span class="k">using</span> Mofumofu.ExtensionAPI.UI;
 
 <span class="k">public class</span> <span class="t">ClockPlugin</span> : <span class="t">IMofuPlugin</span>
 {
     <span class="k">public string</span> Name =&gt; <span class="s">"圆形时钟"</span>;
     <span class="k">public</span> Version Version =&gt; <span class="k">new</span>(1, 0, 0);
-    <span class="k">public</span> PluginTypeEnum ExtensionType =&gt; PluginTypeEnum.Tool;
-    <span class="k">public string</span> Description =&gt; <span class="s">"往组件盒里加一个圆形时钟"</span>;
+    <span class="k">public</span> PluginType Kind =&gt; PluginType.Tool;
+    <span class="k">public string</span> Description =&gt; <span class="s">"往组件盒里加一个走字时钟"</span>;
 
     <span class="k">public bool</span> Init(IPluginContext context)
     {
-        context.Popup.Toast(<span class="s">"圆形时钟插件已加载喵！"</span>);
-        context.Widget.WidgetAdd(<span class="s">"clock"</span>, <span class="k">new</span> ClockWidget());
+        context.UI.Popup.Toast(<span class="s">"圆形时钟插件已加载喵！"</span>);
+        context.UI.Widgets.Add(<span class="s">"clock"</span>, BuildClock());
         context.Log(<span class="s">"初始化完成"</span>);
         <span class="k">return true</span>;   <span class="c">// 返回 false = 拒绝加载</span>
     }
+
+    <span class="k">static</span> UiNode BuildClock() =&gt; Ui.Stack(
+        Ui.Text(DateTime.Now.ToString(<span class="s">"HH:mm:ss"</span>), fontSize: 24, bold: <span class="k">true</span>));
 }</code></pre>
         </div>
       </div>
@@ -465,7 +532,7 @@ sudo ./install.sh --show-pair --instance survival</code></pre>
           </details>
           <details class="reveal">
             <summary>插件安全吗？</summary>
-            <p>插件和启动器同进程运行，所以权限是重点：能力被分成 8 个权限分区，清单里没声明的调用会直接抛异常。插件来源是你自己添加的仓库（GitHub / Gitee / GitCode），装谁、不装谁都由你决定。</p>
+            <p>插件不在启动器进程里跑：每个插件有自己的受限工作进程和沙箱（Windows 受限令牌 + 目录 ACL + Job 对象，Linux bubblewrap，macOS sandbox-exec），拿不到账号令牌与启动器配置。能力被分成 9 个权限分区，清单里没声明的调用会直接抛异常，玩家还能逐项关掉。插件来源是你自己添加的仓库（GitHub / Gitee / GitCode），装谁、不装谁都由你决定。</p>
           </details>
           <details class="reveal">
             <summary>怎么更新启动器？</summary>
@@ -539,5 +606,6 @@ sudo ./install.sh --show-pair --instance survival</code></pre>
   </footer>
 
   <script src="assets/js/site.js"></script>
+  <script src="assets/js/launchpad.js"></script>
 </body>
 </html>

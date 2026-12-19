@@ -57,7 +57,7 @@
         <h1>挑一个你的平台</h1>
         <p class="lead">所有版本都发布在 GitHub Releases，下面的链接始终指向最新的一次发布。启动器是免费软件，没有内购，也不需要注册。</p>
         <div class="pagehead__meta">
-          <span class="chip chip--blue">最新版本 <b data-version>0.3.1</b></span>
+          <span class="chip chip--blue">最新版本 <b data-version>0.5.1</b></span>
           <a class="chip" href="changelog.html">更新日志</a>
           <a class="chip" href="https://github.com/redstore-noob/Mofumofu/releases" target="_blank" rel="noopener">全部 Releases</a>
         </div>
@@ -87,7 +87,7 @@
                 </a>
               </li>
             </ul>
-            <p class="dl-card__note">便携版不需要安装 .NET 运行时；它也是启动器自动更新时使用的形态。</p>
+            <p class="dl-card__note">便携版不需要安装 .NET 运行时；它也是启动器自动更新时使用的形态。插件工作进程随启动器一起发布，无需额外安装。</p>
           </article>
 
           <article class="dl-card reveal" data-delay="1">
@@ -139,7 +139,7 @@
                 </a>
               </li>
             </ul>
-            <p class="dl-card__note">依赖：webkit2gtk-4.1、libayatana-appindicator3、libgbm1、gtk3、openssl。</p>
+            <p class="dl-card__note">依赖：webkit2gtk-4.1、libayatana-appindicator3、libgbm1、gtk3、openssl、bubblewrap（插件沙箱依赖，缺失时拒绝加载插件）。</p>
           </article>
         </div>
 

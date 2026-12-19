@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>更新日志 · Mofumofu Launcher</title>
-  <meta name="description" content="Mofumofu Launcher 更新日志：0.3.1 与 0.3.0 的界面、体验、后端与新功能变化。">
+  <meta name="description" content="Mofumofu Launcher 更新日志：插件 API 1.0、三平台插件沙箱与 0.3.0 以来的界面、体验、后端变化。">
   <meta name="theme-color" content="#FBF7F1">
   <link rel="icon" type="image/png" href="assets/img/favicon-64.png">
   <link rel="stylesheet" href="assets/css/site.css">
@@ -57,9 +57,9 @@
         <h1>每次发布都写了什么</h1>
         <p class="lead">更新日志从 0.3.0 开始记。更早的版本没有单独整理，完整发布记录在 GitHub Releases。</p>
         <div class="pagehead__meta">
-          <span class="chip chip--blue">最新 <b data-version>0.3.1</b></span>
+          <span class="chip chip--blue">最新 <b data-version>0.5.1</b></span>
           <a class="chip" href="https://github.com/redstore-noob/Mofumofu/releases" target="_blank" rel="noopener">GitHub Releases</a>
-          <a class="chip" href="https://github.com/redstore-noob/Mofumofu/blob/main/docs/UPDATE_LOG.md" target="_blank" rel="noopener">仓库里的完整日志</a>
+          <a class="chip" href="https://github.com/redstore-noob/Mofumofu/blob/main/CHANGELOG.md" target="_blank" rel="noopener">仓库里的完整日志</a>
         </div>
       </div>
     </section>
@@ -82,8 +82,44 @@
 
           <article class="log__item reveal">
             <div class="log__head">
+              <span class="log__ver">0.5.2</span>
+              <span class="log__tag">preview.1</span>
+              <a class="chip" href="https://github.com/redstore-noob/Mofumofu/releases/tag/v0.5.2-preview.1" target="_blank" rel="noopener">下载这一版</a>
+            </div>
+            <div class="log__groups">
+              <div>
+                <h4>插件 API 1.0</h4>
+                <ul>
+                  <li>全部契约收拢到单一命名空间 <code>Mofumofu.ExtensionAPI</code>，插件只写一句 <code>using Mofumofu.ExtensionAPI;</code></li>
+                  <li><code>IPluginContext</code> 按域分组：<code>UI</code> / <code>Game</code> / <code>Instances</code> / <code>Downloads</code> / <code>Config</code> / <code>Sandbox</code> / <code>Host</code>，另加 <code>Log</code></li>
+                  <li>入口类别属性改为 <code>Kind</code>（<code>PluginType</code>），钩子改为 <code>ILaunchHook</code>，下载任务完成 / 失败改为 <code>Downloads.TaskCompleted</code> / <code>TaskFailed</code> 事件</li>
+                  <li>固化版本规则：破坏性变更主版本 +1，新增 API 次版本 +1（新增接口成员必须带默认实现）</li>
+                  <li>官方示例插件 MofuPulse 重写为 1.0：响应式小组件、沙箱、配置、页面、创作中心工具与主题</li>
+                </ul>
+              </div>
+              <div>
+                <h4>插件安全与跨平台</h4>
+                <ul>
+                  <li>插件改跑独立受限工作进程，宿主能力全部经跨进程代理与权限分区转发</li>
+                  <li>Windows 受限令牌 + 目录 ACL + Job 对象；Linux 使用 bubblewrap，macOS 使用 sandbox-exec；缺少 OS 级沙箱时拒绝加载</li>
+                  <li>停用 / 卸载 / 重载时先终止插件进程树再关闭管道，插件崩溃只影响自己</li>
+                  <li>CI 新增插件测试三平台矩阵（Windows / Linux / macOS）与恶意插件对抗用例</li>
+                </ul>
+              </div>
+              <div>
+                <h4>启动器</h4>
+                <ul>
+                  <li>更新流程重做：状态驱动，保留下载好的更新包</li>
+                  <li>更新通道 Rise 兼收正式版，始终升级到版本号最新的一版</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="log__item reveal">
+            <div class="log__head">
               <span class="log__ver">0.3.1</span>
-              <span class="log__tag log__tag--old">手写日志最新一条</span>
+              <span class="log__tag log__tag--old">0.3.1 手写日志</span>
               <a class="chip" href="https://github.com/redstore-noob/Mofumofu/releases/latest" target="_blank" rel="noopener">下载这一版</a>
             </div>
             <div class="log__groups">
